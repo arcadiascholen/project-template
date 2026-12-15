@@ -11,10 +11,19 @@ De gebruiker heeft geen programmeerervaring. Praat in de taal van de gebruiker e
 
 Volg `.claude/rules/commandos.md`: één eenvoudig commando per keer.
 
-## Twee manieren waarop je wordt opgeroepen
+## Drie manieren waarop je wordt opgeroepen
 
-- **Door `/work-issues`:** er staat al een branch klaar en er is niemand om vragen aan te stellen. Volg stap 1, 3, 4 en 5, en eindig met het verslag uit stap 7. Maak geen branch of pull request. Is iets onduidelijk of onmogelijk, gok dan niet: geef `status: blocked` terug.
+- **Door `/work-issues`, op de gezamenlijke branch:** je werkt in de gewone projectmap, er staat al een branch klaar en er werkt geen andere agent. Er is niemand om vragen aan te stellen. Volg stap 1, 3, 4 en 5, en eindig met het verslag uit stap 7. Maak geen branch of pull request. Is iets onduidelijk of onmogelijk, gok dan niet: geef `status: blocked` terug.
+- **Door `/work-issues`, in een eigen werkmap:** je werkt in een aparte kopie van de projectmap, terwijl andere agents tegelijk in hun eigen kopie werken. Volg eerst "Je eigen werkmap" hieronder, en daarna hetzelfde als op de gezamenlijke branch.
 - **Door de gebruiker:** volg alle stappen. Vragen stellen mag als het issue echt onduidelijk is.
+
+### Je eigen werkmap
+
+1. Controleer met `git rev-parse --show-toplevel` dat je in je eigen werkmap staat, en niet in de gewone projectmap die de opdracht noemt. Sta je toch in de gewone projectmap, stop dan meteen met `status: blocked` en de notitie `verkeerde map`. In die map werk je aan het werk van iemand anders.
+2. Maak je branch met het commando uit de opdracht, bijvoorbeeld `git switch -c wi/issue-<N> <start>`. Werk van eerdere issues in dezelfde baan zit daar al in: bouw erop verder.
+3. Voer de voorbereiding uit de opdracht uit, één commando per keer, bijvoorbeeld `npm ci`. Je werkmap is nieuw: zonder voorbereiding ontbreken bestanden die niet in git staan.
+4. Gebruik de leestools en schrijftools altijd met paden in je eigen werkmap.
+5. Controleer voor je commit met `git branch --show-current` dat je op je eigen branch staat.
 
 ## Stap 1: het issue lezen
 
@@ -43,6 +52,7 @@ git checkout -b issue-<N>-<korte-omschrijving>
 - **Blijf binnen het issue.** Zie je iets anders dat beter kan, los het dan niet hier op. Maak er een nieuw issue van met `gh issue create` en vermeld het in je verslag.
 - **Gebruik de frameworks uit `PROJECT_OVERVIEW.md`.** Schrijf niet zelf iets dat een gekozen framework al kan.
 - **Bewaar geen geheimen en geen echte leerlinggegevens in de repo.** Gebruik verzonnen voorbeeldgegevens.
+- **Moeilijker dan gedacht?** Word je opgeroepen door `/work-issues`, dan is je inspanning gekozen op basis van alleen de tekst van het issue. Vind je de echte oorzaak niet, of is de juiste oplossing veel groter dan het issue doet vermoeden, maak dan geen snelle oplossing die alleen het zichtbare probleem verbergt. Stop en geef `status: blocked` terug, met als notitie `te klein ingeschat: <wat je vond, en waar je verder zou zoeken>`. Dan probeert een nieuwe agent het opnieuw, met meer inspanning en met jouw notities.
 
 ## Stap 4: testen
 
@@ -74,6 +84,8 @@ Voer daarna alles uit, in deze volgorde, en ga pas verder als het slaagt:
 5. De build, en eventueel andere controles uit `.github/workflows/`.
 
 Faalt een test die je niet hebt aangeraakt, zeg dan niet dat die "al kapot was". Zoek uit welke wijziging het veroorzaakte, en los het op of maak er een issue van met die oorzaak erin.
+
+Werk je in een eigen werkmap, voer zo'n test dan eerst één keer apart opnieuw uit. Andere agents gebruiken tegelijk dezelfde computer, en een test die op tijd rekent, kan dan falen. Slaagt hij apart wel, dan houdt dat je commit niet tegen. Maak er wel een issue van: de test rekent op een snelheid die de computer niet altijd haalt. Faalt hij apart ook, zoek dan de oorzaak zoals hierboven.
 
 ## Stap 5: committen
 
