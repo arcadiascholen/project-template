@@ -9,7 +9,7 @@ De Claude-skills in `.claude/` blijven ongewijzigd. Codex gebruikt zelfstandige 
 3. Vertrouw deze projectmap wanneer Codex daarom vraagt. Codex laadt projectconfiguratie en projectregels alleen voor vertrouwde projecten. Een template kan zichzelf niet vertrouwen. Herstart Codex nadat je de configuratie voor het eerst hebt overgenomen.
 4. Voer `$setup` uit. Die bespreekt je idee, helpt ontbrekende tools en GitHub-aanmelding klaarzetten, en schrijft `PROJECT_OVERVIEW.md`.
 5. Voer `$bootstrap-github` uit.
-6. Vraag: `Lees PROJECT_OVERVIEW.md en werk AGENTS.md bij met de gekozen bouwstenen en de commando's om te bouwen en te testen. Zet er geen lijst in van wat getest moet worden. Behoud de bestaande werkafspraken. Schrijf nog geen applicatiecode.`
+6. Vraag: `Lees PROJECT_OVERVIEW.md en werk AGENTS.md bij met de gekozen bouwstenen en de commando's om te bouwen en te testen. Zet er geen lijst in van wat getest moet worden. Voeg ook de sectie "Parallel werken" toe, zoals onderaan .agents/skills/work-issues/SKILL.md beschreven, met "Maximaal tegelijk: 1" zolang de tests van twee werkmappen elkaar nog kunnen storen. Behoud de bestaande werkafspraken. Schrijf nog geen applicatiecode.`
 7. Voer `$create-issues Kijk in PROJECT_OVERVIEW.md. Maak issues aan om de eerste versie van deze app te realiseren.` uit.
 8. Gebruik de echte nummers. Begin met de eerste twee, bijvoorbeeld `$work-issues 1 2`, en start daarna een nieuwe reeks met de volgende nummers.
 
@@ -27,7 +27,7 @@ Verschijnen de skills niet, herstart Codex in de projectmap. Ze staan onder `.ag
 | `sandbox_workspace_write.network_access = true` | Commando's kunnen het netwerk gebruiken, onder meer voor GitHub, pakketten en testbrowsers. Dit is algemene uitgaande netwerktoegang, geen lijst van toegestane websites. |
 | `approval_policy = "on-request"` | Codex kan extra rechten aanvragen wanneer dat nodig is. |
 | `approvals_reviewer = "auto_review"` | Een automatische beoordelaar behandelt daarvoor geschikte aanvragen op basis van de opdracht en het risico. Dat beperkt onderbrekingen tijdens een reeks issues. |
-| `agents.enabled = true` | Codex kan subagents gebruiken. De skill laat ze na elkaar werken. |
+| `agents.enabled = true` | Codex kan subagents gebruiken. De skill laat ze na elkaar werken, of tegelijk in eigen werkmappen als `AGENTS.md` dat toelaat. |
 
 Dit is geen vertaling van de Claude-lijst met toegestane commando's. Binnen de sandbox kunnen ook andere commando's lopen. Pakketinstallaties en tests kunnen projectcode uitvoeren en hebben hier netwerktoegang. Gebruik deze instellingen voor een eigen, vertrouwd project.
 
@@ -55,7 +55,13 @@ Krijg je een melding over een onbekende configuratieoptie, werk de Codex-client 
 
 De hoofdagent leest de issues en beheert branch, pull request, controles en merge. Elke issue-agent leest zelf de projectinstructies en `$work-issue`, doet het werk en geeft alleen het `RESULTAAT`-blok terug. De hoofdagent kopieert de gesprekshistoriek niet naar de subagent. Zo blijven codeonderzoek en testlogs uit de hoofdcontext.
 
-Standaard kiest Codex bij een algemene opdracht maximaal 10 issues. Vraag expliciet om bijvoorbeeld 15 als je een grotere reeks wil. De agents werken altijd na elkaar in dezelfde map en branch. Ontbreken subagenttools, dan stopt de skill vóór het werk begint; ze schakelt niet ongemerkt over op één lang gesprek. Een geblokkeerd issue gaat niet mee in de pull request en afhankelijke issues worden overgeslagen. Blijft gedeeltelijk werk achter, dan stopt de reeks om te voorkomen dat dit met een volgend issue wordt meegenomen.
+Standaard kiest Codex bij een algemene opdracht maximaal 10 issues. Vraag expliciet om bijvoorbeeld 15 als je een grotere reeks wil. De agents werken standaard na elkaar in dezelfde map en branch.
+
+Tegelijk werken kan pas als de sectie `## Parallel werken` in `AGENTS.md` `Maximaal tegelijk` hoger dan 1 zet. Dan krijgt elk issue een eigen werkmap in `.werkmappen/` (een git-worktree) en een eigen branch. Daarna neemt de hoofdagent de commits één voor één over op de gezamenlijke branch, verwijdert de werkmappen en laat alles samen testen vóór de push. Bij een conflict wordt dat issue opnieuw na elkaar uitgewerkt. De subagent moet zijn commando's in zijn eigen werkmap kunnen uitvoeren via de werkmapoptie van de shelltool. Kan dat niet, dan meldt hij dat en werkt de reeks verder na elkaar. Zet tegelijk werken alleen aan als de tests van twee werkmappen elkaar niet storen, bijvoorbeeld omdat ze geen vaste poort gebruiken.
+
+De hoofdagent kiest per issue een inspanning (`low`, `medium`, `high` of `xhigh`) en start de subagent met de bijhorende rol uit `.codex/agents/`. Die rollen leggen alleen `model_reasoning_effort` vast; het model blijft dat van de sessie. Of een inspanning beschikbaar is, hangt af van het gekozen model. Loopt een agent vast omdat het issue moeilijker is dan gedacht, dan probeert een nieuwe agent het één keer opnieuw met `xhigh`.
+
+Ontbreken subagenttools, dan stopt de skill vóór het werk begint; ze schakelt niet ongemerkt over op één lang gesprek. Een geblokkeerd issue gaat niet mee in de pull request en afhankelijke issues worden overgeslagen. Blijft gedeeltelijk werk achter, dan stopt de reeks om te voorkomen dat dit met een volgend issue wordt meegenomen.
 
 De kleine hoofdcontext is het doel; het aantal verbruikte tokens of de abonnementsruimte wordt niet door deze template gegarandeerd.
 

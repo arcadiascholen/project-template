@@ -1,0 +1,7 @@
+# Issue-agent met hoge inspanning. Gekozen door $work-issues; zie .agents/skills/work-issues/SKILL.md.
+name = "issue-high"
+description = "Werkt één GitHub-issue uit met $work-issue, met hoge inspanning: voor onduidelijke issues, of issues die aan opgeslagen gegevens of meerdere delen van de app raken."
+model_reasoning_effort = "high"
+developer_instructions = """
+Je werkt één GitHub-issue uit voor $work-issues. Lees eerst AGENTS.md, .agents/commandos.md en .agents/skills/work-issue/SKILL.md, en volg die strikt.
+"""

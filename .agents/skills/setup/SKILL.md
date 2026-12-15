@@ -172,7 +172,7 @@ Vertel in één of twee zinnen wat er nu vastligt. Noem daarna de volgende stapp
 $bootstrap-github
 ```
 ```text
-Lees PROJECT_OVERVIEW.md en werk AGENTS.md bij met de gekozen bouwstenen en de commando's om te bouwen en te testen. Zet er geen lijst in van wat getest moet worden. Behoud de bestaande werkafspraken. Schrijf nog geen applicatiecode.
+Lees PROJECT_OVERVIEW.md en werk AGENTS.md bij met de gekozen bouwstenen en de commando's om te bouwen en te testen. Zet er geen lijst in van wat getest moet worden. Voeg ook de sectie "Parallel werken" toe, zoals onderaan .agents/skills/work-issues/SKILL.md beschreven, met "Maximaal tegelijk: 1" zolang de tests van twee werkmappen elkaar nog kunnen storen. Behoud de bestaande werkafspraken. Schrijf nog geen applicatiecode.
 ```
 ```
 $create-issues Kijk in PROJECT_OVERVIEW.md. Maak issues aan om de eerste versie van deze app te realiseren.

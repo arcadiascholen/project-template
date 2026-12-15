@@ -143,6 +143,14 @@ git cherry-pick <commitcode>
 
 **Conflict?** Breek die ene overname af met `git cherry-pick --abort`, en neem de rest van die baan niet meer over. De inschatting "los van elkaar" klopte niet. Werk die issues daarna opnieuw uit, na elkaar, op de gezamenlijke branch, zoals in stap 4a. Zeg erbij dat de vorige poging botste met #M. Los een conflict nooit zelf op.
 
+Verwijder daarna de werkmappen, zodat de tests in de projectmap ze niet meenemen. Bekijk ze met `git worktree list`, en verwijder elke werkmap onder `.claude/worktrees/` apart. De branches `wi/issue-<N>` blijven nog bestaan:
+
+```
+git worktree remove <pad>
+```
+
+Weigert git dat, stop dan en meld welke werkmap nog open werk bevat.
+
 ### Alles samen testen
 
 Elk issue is getest op het startpunt, maar nog niet samen met de andere banen. Start daarom een hulpagent (`general-purpose`, `effort` op `medium`, zonder eigen werkmap) met deze opdracht:
@@ -198,13 +206,7 @@ Gebruik daarna de skill `/cleanup` met deze branch. Je staat nu terug op de hoof
 
 Lukt de merge niet, omdat GitHub bijvoorbeeld een conflict of een goedkeuring meldt, stop dan en leg uit wat er aan de hand is.
 
-**Na tegelijk werken** ruim je ook de werkmappen op. Bekijk ze met `git worktree list`. Verwijder elke werkmap onder `.claude/worktrees/` apart:
-
-```
-git worktree remove <pad>
-```
-
-Verwijder daarna elke branch `wi/issue-<N>` apart met `git branch -D wi/issue-<N>`. Dat mag hier met `-D`: de commits zitten nu in de hoofdbranch, alleen onder een andere code. Weigert git een werkmap te verwijderen, laat ze dan staan en vermeld het in je verslag. Ruim niets op als je in een eerdere stap gestopt bent: dan kan het werk nog nodig zijn.
+**Na tegelijk werken** verwijder je ook elke branch `wi/issue-<N>` apart met `git branch -D wi/issue-<N>`. Dat mag hier met `-D`: de commits zitten nu in de hoofdbranch, alleen onder een andere code. Ruim niets op als je in een eerdere stap gestopt bent: dan kan het werk nog nodig zijn.
 
 ## Stap 9: verslag
 

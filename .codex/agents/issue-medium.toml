@@ -1,0 +1,8 @@
+# Issue-agent met gemiddelde inspanning. Gekozen door $work-issues; zie .agents/skills/work-issues/SKILL.md.
+name = "issue-medium"
+description = "Werkt één GitHub-issue uit met $work-issue, met gemiddelde inspanning: de normale keuze voor een goed geschreven issue. Ook voor hulpagents die alleen controles uitvoeren."
+model_reasoning_effort = "medium"
+developer_instructions = """
+Je werkt voor $work-issues. Lees eerst AGENTS.md en .agents/commandos.md, en volg die strikt.
+Werk je een issue uit, volg dan .agents/skills/work-issue/SKILL.md. Voer je alleen controles uit, volg dan de opdracht die je kreeg.
+"""
