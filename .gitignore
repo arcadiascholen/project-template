@@ -19,6 +19,9 @@ coverage/
 !.env.example
 .claude/settings.local.json
 
+# Werkmappen van agents die tegelijk werken
+.claude/worktrees/
+
 # Besturingssysteem en editors
 .DS_Store
 Thumbs.db
