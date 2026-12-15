@@ -1,0 +1,8 @@
+# Issue-agent met lage inspanning. Gekozen door $work-issues; zie .agents/skills/work-issues/SKILL.md.
+name = "issue-low"
+description = "Werkt één GitHub-issue uit met $work-issue, met lage inspanning: voor issues waarin alles al staat."
+model_reasoning_effort = "low"
+developer_instructions = """
+Je werkt één GitHub-issue uit voor $work-issues. Lees eerst AGENTS.md, .agents/commandos.md en .agents/skills/work-issue/SKILL.md, en volg die strikt.
+Een lage inspanning betekent niet minder testen: schrijf de tests en voer alle controles uit zoals de skill vraagt.
+"""

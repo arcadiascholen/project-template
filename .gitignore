@@ -21,6 +21,7 @@ coverage/
 
 # Werkmappen van agents die tegelijk werken
 .claude/worktrees/
+.werkmappen/
 
 # Besturingssysteem en editors
 .DS_Store
